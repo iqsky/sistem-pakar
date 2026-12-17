@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pakar Komputer</title>
+  <meta name="description" content="Diagnosis awal masalah komputer berdasarkan gejala, menggunakan metode Forward Chaining dan Certainty Factor.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d6b4d'/%3E%3Crect x='9' y='9' width='14' height='14' rx='2' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M13 5v4M19 5v4M13 23v4M19 23v4M5 13h4M5 19h4M23 13h4M23 19h4' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="lewati" href="#konten">Lewati ke konten</a>
+
+  <header class="bar">
+    <div class="bar-isi">
+      <div class="merek">
+        <svg class="merek-logo" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="9" y="9" width="14" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M13 5v4M19 5v4M13 23v4M19 23v4M5 13h4M5 19h4M23 13h4M23 19h4" stroke="currentColor" stroke-width="2"/>
+        </svg>
+        <span class="merek-nama">Pakar Komputer</span>
+      </div>
+      <nav class="tab" aria-label="Menu utama">
+        <button type="button" data-view="diagnosa" aria-current="page">Diagnosa</button>
+        <button type="button" data-view="riwayat">Riwayat</button>
+        <button type="button" data-view="kb">Basis pengetahuan</button>
+      </nav>
+      <p class="status" id="status" role="status"></p>
+    </div>
+  </header>
+
+  <main id="konten">
+    <div id="pesan" class="pesan" role="alert" hidden></div>
+
+    <!-- ===================== DIAGNOSA ===================== -->
+    <section id="view-diagnosa" class="view">
+      <div id="picker">
+        <div class="pengantar">
+          <h1>Apa yang terjadi pada komputer Anda?</h1>
+          <p>Centang semua gejala yang Anda alami. Makin lengkap pilihannya, makin tepat hasilnya.</p>
+        </div>
+
+        <div class="alat">
+          <label class="kolom-cari">
+            <span class="sr-only">Cari gejala</span>
+            <input id="cari" type="search" placeholder="Cari gejala, misalnya &quot;kipas&quot; atau &quot;wifi&quot;" autocomplete="off">
+          </label>
+          <label class="kolom-contoh">
+            <span class="sr-only">Isi dengan contoh kasus</span>
+            <select id="contoh"><option value="">Coba contoh kasus</option></select>
+          </label>
+        </div>
+
+        <div class="tata-picker">
+          <form id="form-gejala" autocomplete="off">
+            <div id="daftar-gejala"></div>
+            <p id="tak-ada-gejala" class="kosong" hidden>Tidak ada gejala yang cocok dengan pencarian Anda. Coba kata lain.</p>
+          </form>
+
+          <aside id="ringkasan" class="ringkasan" aria-label="Ringkasan gejala yang dipilih">
+            <h2>Gejala yang dipilih</h2>
+            <p id="jumlah-dipilih" class="jumlah">Belum ada</p>
+            <ul id="chip-dipilih" class="chip-daftar"></ul>
+            <p id="petunjuk-kosong" class="petunjuk">Pilih gejala dari daftar, atau mulai dari contoh kasus.</p>
+            <div class="aksi">
+              <button id="btn-diagnosa" type="button" class="btn utama" disabled>Diagnosa sekarang</button>
+              <button id="btn-reset" type="button" class="btn teks" disabled>Kosongkan pilihan</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <div id="hasil" hidden></div>
+    </section>
+
+    <!-- ===================== RIWAYAT ===================== -->
+    <section id="view-riwayat" class="view" hidden>
+      <div class="pengantar">
+        <h1>Riwayat diagnosa</h1>
+        <p>Setiap diagnosa yang Anda jalankan tersimpan di sini. Pilih salah satu untuk melihat hasilnya lagi.</p>
+      </div>
+      <div id="isi-riwayat"></div>
+    </section>
+
+    <!-- ===================== BASIS PENGETAHUAN ===================== -->
+    <section id="view-kb" class="view" hidden>
+      <div class="pengantar">
+        <h1>Basis pengetahuan</h1>
+        <p>Aturan JIKA-MAKA yang dipakai mesin forward chaining. Fakta antara adalah kesimpulan sementara yang bisa dipakai aturan lain.</p>
+      </div>
+      <div id="isi-kb"></div>
+    </section>
+  </main>
+
+  <footer class="kaki">
+    <p>Hasil diagnosa bersifat awal dan tidak menggantikan pemeriksaan teknisi.</p>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
